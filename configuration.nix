@@ -113,7 +113,7 @@
   };
 
   # Install firefox.
-  programs.firefox.enable = true;
+  # programs.firefox.enable = true;
 
   programs.hyprland = {
     enable = true;
