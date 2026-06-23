@@ -11,14 +11,23 @@
     ];
 
   # Bootloader.
-  boot.loader.systemd-boot.enable = true;
+  # boot.loader.systemd-boot.enable = true;
+  boot.loader.limine = {
+    enable = true;
+    secureBoot = {
+  #    enable = true;
+    };
+  };
   boot.loader.efi.canTouchEfiVariables = true;
 
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  boot.initrd.luks.devices."luks-43754562-3e01-4378-b236-42c61541f508".device = "/dev/disk/by-uuid/43754562-3e01-4378-b236-42c61541f508";
-  networking.hostName = "nixos"; # Define your hostname.
+  boot.initrd.luks.devices."luks-21fc92c6-907d-4569-927f-caf90320ffd7" = {
+    device = "/dev/disk/by-uuid/21fc92c6-907d-4569-927f-caf90320ffd7";
+    crypttabExtraOpts = [ "tpm2-device=auto" ];
+  };
+  networking.hostName = "commander-lockhart"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -51,7 +60,13 @@
   services.xserver.enable = true;
 
   # Enable the KDE Plasma Desktop Environment.
-  services.displayManager.sddm.enable = true;
+  services.displayManager.sddm = {
+    enable = true;
+    theme = "catppuccin-mocha-mauve";
+    wayland = {
+      enable = true;
+    };
+  };
   services.desktopManager.plasma6.enable = true;
 
   # Configure keymap in X11
@@ -86,7 +101,11 @@
   users.users."eljay" = {
     isNormalUser = true;
     description = "eljay";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "docker"
+    ];
     packages = with pkgs; [
       kdePackages.kate
     #  thunderbird
@@ -96,15 +115,68 @@
   # Install firefox.
   programs.firefox.enable = true;
 
+  programs.hyprland = {
+    enable = true;
+    withUWSM = true;
+    xwayland.enable = true;
+  };
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-  #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-  #  wget
+    vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    wget
+    sbctl
+    git
+    neovim
+    tmux
+    kitty
+    hyprpaper
+    hyprlauncher
+    hyprpolkitagent
+    waybar
+    fastfetch
+    tailscale
+    docker
+    docker-compose
+    (pkgs.catppuccin-sddm.override {
+      flavor = "mocha";
+      accent = "mauve";
+      # font  = "Noto Sans";
+      # fontSize = "9";
+      # background = "${./wallpaper.png}";
+      # loginBackground = true;
+    })
   ];
+
+  fonts.packages = with pkgs; [
+    noto-fonts
+    nerd-fonts.jetbrains-mono
+  ];
+
+  services.flatpak = {
+    enable = true;
+    packages = [
+      {
+        appId = "com.bitwarden.desktop";
+        origin = "flathub";
+      }
+    ];
+  };
+
+  catppuccin = {
+    autoEnable = false;
+    enable = true;
+    limine = {
+      enable = true;
+      flavor = "mocha";
+    };
+  };
+
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
