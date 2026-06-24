@@ -15,7 +15,7 @@
   boot.loader.limine = {
     enable = true;
     secureBoot = {
-  #    enable = true;
+      enable = true;
     };
   };
   boot.loader.efi.canTouchEfiVariables = true;
@@ -23,8 +23,8 @@
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  boot.initrd.luks.devices."luks-21fc92c6-907d-4569-927f-caf90320ffd7" = {
-    device = "/dev/disk/by-uuid/21fc92c6-907d-4569-927f-caf90320ffd7";
+  boot.initrd.luks.devices."luks-4ee14df8-9ed3-4bff-8656-8bd302db3695" = {
+    device = "/dev/disk/by-uuid/4ee14df8-9ed3-4bff-8656-8bd302db3695";
     crypttabExtraOpts = [ "tpm2-device=auto" ];
   };
   networking.hostName = "commander-lockhart"; # Define your hostname.
@@ -144,11 +144,11 @@
     docker-compose
     (pkgs.catppuccin-sddm.override {
       flavor = "mocha";
-      accent = "mauve";
-      # font  = "Noto Sans";
-      # fontSize = "9";
-      # background = "${./wallpaper.png}";
-      # loginBackground = true;
+      #accent = "mauve";
+      font  = "Noto Sans";
+      fontSize = "9";
+      background = "${./images/wallpapers/tifa_x_kurumi_v2.12.jpg}";
+      loginBackground = true;
     })
   ];
 
