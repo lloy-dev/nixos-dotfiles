@@ -51,7 +51,10 @@
   services.xserver.enable = true;
 
   # Enable the KDE Plasma Desktop Environment.
-  services.displayManager.sddm.enable = true;
+  services.displayManager.sddm = {
+    enable = true;
+    theme = "catppuccin-mocha-mauve";
+  };
   services.desktopManager.plasma6.enable = true;
 
   # Configure keymap in X11
@@ -109,6 +112,12 @@
     ];
   };
 
+  programs.hyprland = {
+    enable = true;
+    withUWSM = true;
+    xwayland.enable = true;
+  };
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
@@ -130,6 +139,14 @@
      docker
      docker-compose
      stow
+     (pkgs.catppuccin-sddm.override {
+       flavor = "mocha";
+       #accent = "mauve";
+       font  = "Noto Sans";
+       fontSize = "9";
+       background = "${./images/wallpapers/tifa_x_kurumi_v2.12.jpg}";
+       loginBackground = true;
+     })
    ];
 
   services.flatpak = {
