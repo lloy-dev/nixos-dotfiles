@@ -82,7 +82,11 @@
   users.users."eljay" = {
     isNormalUser = true;
     description = "eljay";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "docker"
+    ];
     packages = with pkgs; [
       kdePackages.kate
     #  thunderbird
@@ -105,6 +109,13 @@
      tmux
      tailscale
      fastfetch
+     kitty
+     hyprpaper
+     hyprlauncher
+     hyprpolkitagent
+     waybar
+     docker
+     docker-compose
    ];
 
   services.flatpak = {

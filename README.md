@@ -8,3 +8,7 @@ Command to rebuild while in directory
 ```sh
 sudo nixos-rebuild switch --flake .#host-name
 ```
+
+```sh
+sudo nixos-rebuild switch --flake "path:$(pwd)"
+```
