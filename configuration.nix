@@ -163,6 +163,9 @@
     enable = true;
   };
 
+  services.asusd.enable = true;
+  services.cardwired.enable = true;
+
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
   # Some programs need SUID wrappers, can be configured further or are
