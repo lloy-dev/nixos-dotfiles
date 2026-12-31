@@ -110,6 +110,10 @@
     setOptions = [
       "HIST_IGNORE_ALL_DUPS"
     ];
+    promptInit = ''
+      source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
+      [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
+    '';
   };
 
   programs.hyprland = {
@@ -124,36 +128,52 @@
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
-     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-     wget
-     git
-     neovim
-     tmux
-     tailscale
-     fastfetch
-     kitty
-     hyprpaper
-     hyprlauncher
-     hyprpolkitagent
-     waybar
-     docker
-     docker-compose
-     stow
-     (pkgs.catppuccin-sddm.override {
-       flavor = "mocha";
-       #accent = "mauve";
-       font  = "Noto Sans";
-       fontSize = "9";
-       background = "${./images/wallpapers/tifa_x_kurumi_v2.12.jpg}";
-       loginBackground = true;
-     })
-   ];
+    vim
+    wget
+    git
+    neovim
+    tree-sitter
+    gcc
+    gnumake
+    nodejs
+    curl
+    tmux
+    tailscale
+    fastfetch
+    kitty
+    hyprpaper
+    hyprlauncher
+    hyprpolkitagent
+    waybar
+    docker
+    docker-compose
+    stow
+    keepassxc
+    veracrypt
+    cryptomator
+    zed-editor
+    libreoffice-qt
+    hunspell
+    hunspellDicts.en_US
+    (pkgs.catppuccin-sddm.override {
+      flavor = "mocha";
+      #accent = "mauve";
+      font  = "Noto Sans";
+      fontSize = "9";
+      background = "${./images/wallpapers/tifa_x_kurumi_v2.12.jpg}";
+      loginBackground = true;
+    })
+  ];
 
   services.flatpak = {
     enable = true;
     packages = [
       {
         appId = "com.bitwarden.desktop";
+        origin = "flathub";
+      }
+      {
+        appId = "md.obsidian.Obsidian";
         origin = "flathub";
       }
     ];
@@ -165,6 +185,12 @@
 
   services.asusd.enable = true;
   services.cardwired.enable = true;
+
+  fonts.packages = with pkgs; [
+    noto-fonts
+    nerd-fonts.jetbrains-mono
+    font-awesome
+  ];
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
