@@ -1,3 +1,0 @@
-[submodule "config"]
-	path = config
-	url = git@github.com:lloy-dev/dotfiles.git
