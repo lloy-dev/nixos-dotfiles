@@ -162,7 +162,7 @@
       #accent = "mauve";
       font  = "Noto Sans";
       fontSize = "9";
-      background = "${./images/wallpapers/tifa_x_kurumi_v2.12.jpg}";
+      background = "${../images/wallpapers/tifa_x_kurumi_v2.12.jpg}";
       loginBackground = true;
     })
   ];

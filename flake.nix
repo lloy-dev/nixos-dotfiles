@@ -7,11 +7,13 @@
   };
 
   outputs = { self, nixpkgs, nix-flatpak, ...}: {
-    nixosConfigurations.tifa-lockhart = nixpkgs.lib.nixosSystem {
-      modules = [
-        ./configuration.nix
-        nix-flatpak.nixosModules.nix-flatpak
-      ];
+    nixosConfigurations = {
+      tifa-lockhart = nixpkgs.lib.nixosSystem {
+        modules = [
+          ./tifa-lockhart/configuration.nix
+          nix-flatpak.nixosModules.nix-flatpak
+        ];
+      };
     };
   };
 }
