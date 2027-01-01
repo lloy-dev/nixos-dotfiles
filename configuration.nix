@@ -81,6 +81,10 @@
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
 
+  virtualisation.docker = {
+    enable = true;
+  };
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."eljay" = {
     isNormalUser = true;
@@ -145,8 +149,6 @@
     hyprlauncher
     hyprpolkitagent
     waybar
-    docker
-    docker-compose
     stow
     keepassxc
     veracrypt
