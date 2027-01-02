@@ -130,6 +130,11 @@
     enable = true;
   };
 
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
@@ -190,7 +195,9 @@
   };
 
   services.asusd.enable = true;
-  services.cardwired.enable = true;
+  services.cardwired = {
+    enable = true;
+  };
 
   fonts.packages = with pkgs; [
     noto-fonts
